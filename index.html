@@ -2702,10 +2702,12 @@ html,body,#site{background:#08080D}
   function https(u){ return /^(https:\/\/|data:image\/)/i.test(u||''); }
   function isVideo(u){ return /\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(u||''); }
   function shotList(a){ return String(Array.isArray(a)?a.join('\n'):(a||'')).split(/\s+|,(?=https?:)/).filter(function(u){ return https(u) && !/…$/.test(u); }).slice(0,6); }
-  function mine(g,team){
-    if(!ONLY_MINE||g.soon||/garden|suquito/i.test(g.dev||'')) return true;
-    var c=String(g.stats&&g.stats.creator&&g.stats.creator.name||''); if(!c) return false;
-    return /garden\s*studio/i.test(c)||team.some(function(m){ return m&&String(m.name||'').toLowerCase()===c.toLowerCase(); });
+  // Même règle que Garden Studio : champ Développeur, sinon créateur Roblox, sinon (rien d'écrit) Garden Studio.
+  // Un jeu sorti dont les infos Roblox manquent reste caché : on ne sait pas de qui il est.
+  function mine(g){
+    if(!ONLY_MINE) return true;
+    var d=String(g.dev||'').trim()||String(g.stats&&g.stats.creator&&g.stats.creator.name||'').trim();
+    return d?/garden\s*studio/i.test(d):!!g.soon;
   }
   var statsCache={}; try{ statsCache=JSON.parse(localStorage.getItem('gs_stats')||'{}')||{}; }catch(e){ statsCache={}; }
   function cleanDesc(t){ t=String(t||'').trim(); return /^\[[^\]]*(unavailable|deleted|moderated)[^\]]*\]$/i.test(t)?'':t; }
@@ -2826,7 +2828,7 @@ html,body,#site{background:#08080D}
   }
   function apply(d){
     var team=Array.isArray(d.team)?d.team:[];
-    data.games=(d.games||[]).filter(function(g){ return g&&g.name&&mine(g,team); }).map(function(g){ g=Object.assign({},g); if(!cleanDesc(g.description)) g.description=MY_DESC[g.name]||'Un jeu développé par Garden Studio.'; return g; });
+    data.games=(d.games||[]).filter(function(g){ return g&&g.name&&mine(g); }).map(function(g){ g=Object.assign({},g); if(!cleanDesc(g.description)) g.description=MY_DESC[g.name]||'Un jeu développé par Garden Studio.'; return g; });
     grid.textContent=''; data.games.forEach(function(g){ grid.appendChild(gameCard(g)); });
     document.getElementById('jeux').hidden=!data.games.length;
     var me=team.filter(function(m){ return m&&/scrixdev\.github\.io\/Portfolio/i.test(m.portfolio||''); })[0]; if(me) setMe(me);
