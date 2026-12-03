@@ -373,7 +373,7 @@ nav .bell svg{width:24px;height:24px;display:block;position:relative;top:3px;tra
 .adm-box .fbox select option{color:#000;background:#fff}
 .adm-box .fbox input[type=date]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#site{scroll-behavior:auto}}
-/* description : 5 lignes visibles, le reste se fait défiler (barre invisible) */
+/* description : 6 lignes visibles, le reste se fait défiler (barre invisible) */
 p.clamp{display:block;max-height:7.75em;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;-ms-overflow-style:none}
 p.clamp::-webkit-scrollbar{display:none;width:0;height:0}
 .m-photo img.photo{object-position:center 25%}
@@ -1510,8 +1510,9 @@ body{background:#08080D}
 :is(#site,body) .brush.rk-gh{--face:transparent;--glo:0;color:var(--r-vg)}
 :is(#site,body) .brush.rk-gh:is(:hover,:focus-visible){--face:#ffffff12;color:#fff}
 :is(#site,body) .brush:where(.rk-sec,.rk-gh):active{--face:var(--r-va)}
-:is(#site,body) .rk-syn{max-width:1200px;margin:18px 0 0;color:#cfcfdd;font-size:14.5px;line-height:1.6;white-space:normal;
-  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+:is(#site,body) .rk-syn{max-width:1200px;margin:18px 0 0;color:#cfcfdd;font-size:14.5px;line-height:1.6;white-space:pre-line;
+  max-height:9.6em;overflow:hidden}
+:is(#site,body) .rk-syn.cut:not(.open){-webkit-mask:linear-gradient(180deg,#000 calc(100% - 26px),transparent 100%);mask:linear-gradient(180deg,#000 calc(100% - 26px),transparent 100%)}
 /* fenêtre bande-annonce : même panneau que Ryūka (titre + petit ✕ dans le panneau, vidéo à coins coupés) */
 :is(#site,body) .rk-tmodal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
@@ -3470,7 +3471,7 @@ html,body,#site{background:#08080D}
       } else trailerStart(bn);
     }
     if(syn&&synb){
-      var fit=function(){ if(!syn.classList.contains('open')) synb.hidden=syn.scrollHeight<=syn.clientHeight+2; };
+      var fit=function(){ if(!syn.classList.contains('open')) { synb.hidden=syn.scrollHeight<=syn.clientHeight+2; syn.classList.toggle('cut',!synb.hidden); } };
       fit(); if('ResizeObserver' in window) new ResizeObserver(fit).observe(syn);
     }
   }
