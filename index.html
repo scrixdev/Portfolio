@@ -1080,6 +1080,10 @@ body{background:#08080D}
    HERO : dégradés Ryūka, traits de lumière, zoom lent, entrée en cascade
    ===================================================================== */
 :is(#site,body) .games,:is(#site,body) .team{background:transparent;color:#fff}
+/* espaces : mêmes que Garden Studio */
+:is(#site,body) .games{padding-top:clamp(30px,3vw,44px)}
+:is(#site,body) .team:not(.gpage){padding-top:calc(env(safe-area-inset-top,0px) + clamp(106px,9vw,112px));padding-bottom:clamp(56px,5vw,76px)}
+@media (min-width:700px){:is(#site,body) .team:not(.gpage){min-height:calc(100vh - 158px);min-height:calc(100svh - 158px)}}
 :is(#site,body) .games::before{display:none}
 :is(#site,body) .hero::after{background:linear-gradient(0deg,#08080D 0,#08080Dd9 20%,transparent 58%),linear-gradient(90deg,#08080Dfa 0,#08080Dcc 34%,#08080D59 64%,#08080Daa 100%)}
 @media (max-width:760px){:is(#site,body) .hero::after{background:linear-gradient(180deg,#08080Db3 0,transparent 30%),linear-gradient(0deg,#08080D 0,#08080Dd9 30%,#08080D40 65%,transparent 85%)}}
@@ -1176,9 +1180,10 @@ body{background:#08080D}
 :is(#site,body) .rk-bm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- HERO Ryūka : 3 jeux à la une ---------- */
-:is(#site,body) .hero.rk-on{height:clamp(600px,88vh,760px);min-height:0}
+:is(#site,body) .hero.rk-on{height:clamp(600px,100vh,1100px);height:clamp(600px,100svh,1100px);min-height:0}
 :is(#site,body) .hero.rk-on::after,:is(#site,body) .hero.rk-on .copy,:is(#site,body) .hero.rk-on .hero-nav,:is(#site,body) .hero.rk-on .bg,:is(#site,body) .hero.rk-on .hero-media{display:none!important}
 :is(#site,body) .rk-hero{position:absolute;inset:0;z-index:2}
+:is(#site,body) :is(.rk-hero,.rk-hero0)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;z-index:1;background:#08080D;pointer-events:none}
 :is(#site,body) .rk-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 :is(#site,body) .rk-slide.on{opacity:1;visibility:visible}
 :is(#site,body) .rk-hbg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 70% 30%,#2a2145,#08080D 70%)}
@@ -1235,10 +1240,10 @@ body{background:#08080D}
 :is(#site,body) .rk-hth.on>i::after{animation:rk-dot var(--dur,7s) linear forwards}
 /* bande-annonce : fondu par-dessus l'image, recadrée pour remplir le hero (les dégradés restent au-dessus) */
 :is(#site,body) .rk-hbg{z-index:0}
-:is(#site,body) .rk-hvid{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;transition:opacity 1.4s ease;container-type:size;pointer-events:none;background:#000}
+:is(#site,body) .rk-hvid{position:absolute;inset:0 0 4px;z-index:1;overflow:hidden;opacity:0;transition:opacity 1.4s ease;container-type:size;pointer-events:none;background:#000}
 :is(#site,body) .rk-hvid.on{opacity:1}
 :is(#site,body) .rk-hvid :where(iframe,video){position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);translate:-50% -50%;border:0;object-fit:cover}
-:is(#site,body) .rk-hvid iframe{scale:1.12}
+:is(#site,body) .rk-hvid iframe{height:calc(max(100cqh,56.25cqw) + 260px)}
 :is(#site,body) .rk-hero.hold .rk-hth.on>i::after{animation-play-state:paused}
 @keyframes rk-dot{to{width:100%}}
 @media (max-width:1100px){:is(#site,body) .rk-hpost{display:none}}
@@ -1470,8 +1475,8 @@ body{background:#08080D}
 :is(#site,body) .rk-bn0{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(circle at 70% 30%,#2a2145,#08080D 70%)}
 :is(#site,body) .rk-bn0 img{position:absolute;left:0;top:-10%;width:100%;height:130%;object-fit:cover;filter:blur(2px) saturate(1.15);animation:rk-kb2 9s ease-out both}
 :is(#site,body) .rk-bn0{isolation:isolate}
-:is(#site,body) .rk-bn0 .rk-hvid{z-index:1}
-:is(#site,body) .rk-bn0::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#08080D 0,#08080Dd9 16%,#08080D40 48%,transparent 70%),linear-gradient(180deg,#08080Dcc 0,transparent 22%),linear-gradient(90deg,#08080Dfa 0,#08080Dcc 30%,#08080D59 62%,#08080D99 100%)}
+:is(#site,body) .rk-bn0 .rk-hvid{z-index:1;bottom:4px}
+:is(#site,body) .rk-bn0::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#08080D 8px,#08080Dd9 16%,#08080D40 48%,transparent 70%),linear-gradient(180deg,#08080Dcc 0,transparent 22%),linear-gradient(90deg,#08080Dfa 0,#08080Dcc 30%,#08080D59 62%,#08080D99 100%)}
 :is(#site,body) .rk-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 96px);left:max(24px,env(safe-area-inset-left,0px));z-index:3}
 /* en-tête : affiche + infos */
 :is(#site,body) .rk-head{position:relative;z-index:2;margin-top:0;display:flex;gap:30px;align-items:flex-end;
@@ -2466,8 +2471,8 @@ html,body,#site{background:#08080D}
   :is(#site,body) .pf-hero .rk-hc p{-webkit-line-clamp:5}
 }
 /* ---------- panneaux à coins coupés, contour à l'écart ---------- */
-:is(#site,body) .pf-sec{position:relative;padding:0 max(24px,env(safe-area-inset-right,0px)) clamp(60px,7vw,90px) max(24px,env(safe-area-inset-left,0px))}
-:is(#site,body) .games:has(+.pf-sec),:is(#site,body) .rk-trend:has(+.pf-sec){padding-bottom:clamp(50px,6vw,76px)}
+:is(#site,body) .pf-sec{position:relative;padding:0 max(24px,env(safe-area-inset-right,0px)) clamp(48px,4.5vw,68px) max(24px,env(safe-area-inset-left,0px))}
+:is(#site,body) .games:has(+.pf-sec),:is(#site,body) .rk-trend:has(+.pf-sec){padding-bottom:clamp(40px,4.5vw,60px)}
 :is(#site,body) .pf-p{--cut:16px;--d:8px;--t:1.5px;--co:calc(var(--cut) + .586*var(--d));--ci:calc(var(--co) + .414*var(--t));position:relative;isolation:isolate;padding:26px 28px;min-width:0}
 :is(#site,body) .pf-p::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
   background:linear-gradient(105deg,transparent 20%,#ffffff0a 38%,#ffffff24 50%,#ffffff0a 62%,transparent 80%) -160% 0/45% 100% no-repeat,linear-gradient(180deg,#ffffff12 0,transparent 45%),linear-gradient(180deg,#14141f,#0f0f17)}
@@ -3047,7 +3052,7 @@ html,body,#site{background:#08080D}
      L'image d'abord, puis fondu vers un EXTRAIT de la bande-annonce (sans le son), puis retour en fondu sur l'image :
      une bande-annonce longue ne tourne jamais en boucle. La version complète, avec le son, est dans la fenêtre « Bande-annonce ».
      Pas de vidéo de fond sur petit écran, en mode « mouvements réduits » ou « économie de données ». */
-  var PREVIEW_HERO=15000, PREVIEW_FICHE=20000, TRAILER_MS=1500+2500+PREVIEW_HERO+1500;
+  var IMG_MS=2000, WAIT_MS=9000, PREVIEW_HERO=15000, PREVIEW_FICHE=20000, TRAILER_MS=IMG_MS+PREVIEW_HERO+700;   // IMG_MS : image avant la vidéo ; WAIT_MS : au plus si la vidéo ne démarre pas
   function canTrailer(){ return !calm&&window.matchMedia('(min-width:700px)').matches&&!(navigator.connection&&navigator.connection.saveData); }
   function ytId(u){ var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(u||''); return m?m[1]:''; }
   function isVidUrl(u){ return /\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(u||'')&&!/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/^https:/i,'')); }
@@ -3057,29 +3062,53 @@ html,body,#site{background:#08080D}
       if('#jeu-'+encodeURIComponent(String(x.id||x.link||x.name))===g.more){ var v=String(x.video||'').trim(); return (ytId(v)||isVidUrl(v))?v:''; } }
     return '';
   }
-  function trailerStop(s){ clearTimeout(s._st); clearTimeout(s._ft); clearTimeout(s._et); clearTimeout(s._rt); if(s._v){ s._v.remove(); s._v=null; } }
+  function trailerStop(s,soft){
+    ['_st','_ft','_et','_rt'].forEach(function(k){ clearTimeout(s[k]); }); s._at=0; s._ready=false;
+    var w=s._v; s._v=null; if(!w) return;
+    if(soft&&w.classList.contains('on')) setTimeout(function(){ w.remove(); },900); else w.remove();   // soft : la vidéo reste pendant le fondu vers le jeu suivant
+  }
+  // état de lecture envoyé par le lecteur YouTube : on sait quand la vidéo joue vraiment
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||typeof e.data!=='string') return;
+    var f=[].filter.call(document.querySelectorAll('.rk-hvid iframe'),function(x){ return x.contentWindow===e.source; })[0]; if(!f||!f._play) return;
+    try{ var d=JSON.parse(e.data), i=d.info; if((d.event==='infoDelivery'||d.event==='initialDelivery')&&i&&i.playerState===1) f._play(); else if(d.event==='onStateChange'&&i===1) f._play(); }catch(x){}
+  });
+  function ytSay(f,o){ try{ f.contentWindow.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com'); }catch(x){} }
+  // charge la vidéo sans la montrer (aussi en avance, pour le jeu suivant du hero)
+  function trailerLoad(s){
+    if(!s._tr||s._v||s._done||rkModal||!s.isConnected||!canTrailer()) return;
+    var w=el('div','rk-hvid'), id=ytId(s._tr), seen=false; s._ready=false;
+    function ready(ms){ if(seen||s._v!==w) return; seen=true; s._st=setTimeout(function(){ s._ready=true; trailerTry(s); },ms); }
+    if(id){
+      var f=el('iframe'); f.title='Bande-annonce'; f.tabIndex=-1; f.setAttribute('aria-hidden','true'); f.allow='autoplay; encrypted-media';
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+      f._play=function(){ ready(500); };
+      f.addEventListener('load',function(){
+        var n=0; (function hi(){ if(seen||s._v!==w||n++>30) return; ytSay(f,{event:'listening',id:1,channel:'widget'}); setTimeout(hi,200); })();
+      });
+      w.appendChild(f);
+    } else {
+      var v=el('video'); v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.src=s._tr;
+      v.addEventListener('playing',function(){ ready(0); },{once:true});
+      v.addEventListener('error',function(){ if(s._v===w) trailerStop(s); });
+      w.appendChild(v);
+    }
+    s._v=w; s._bg.appendChild(w);
+    if(v){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  }
+  // montre la vidéo dès qu'elle joue, mais jamais avant IMG_MS d'image
+  function trailerTry(s){
+    clearTimeout(s._ft);
+    var w=s._v; if(!w||!s._ready||!s._at||w.classList.contains('on')||!s.classList.contains('on')||rkModal) return;
+    var left=IMG_MS-(Date.now()-s._at); if(left>0){ s._ft=setTimeout(function(){ trailerTry(s); },left); return; }
+    w.classList.add('on'); if(s._shown) s._shown();
+    // fin de l'extrait : fondu de retour vers l'image, puis la vidéo est retirée
+    s._et=setTimeout(function(){ w.classList.remove('on'); s._done=true; s._rt=setTimeout(function(){ if(s._v===w){ w.remove(); s._v=null; } },1500); },s._pv||PREVIEW_HERO);
+  }
   function trailerStart(s){
-    if(!s._tr||s._v||s._done||rkModal||!canTrailer()) return;
-    clearTimeout(s._st);
-    s._st=setTimeout(function(){
-      if(!s.isConnected||!s.classList.contains('on')||s._v||s._done||rkModal) return;
-      var w=el('div','rk-hvid'), id=ytId(s._tr);
-      function shown(){ w.classList.add('on');
-        // fin de l'extrait : fondu de retour vers l'image, puis la vidéo est retirée
-        s._et=setTimeout(function(){ w.classList.remove('on'); s._done=true; s._rt=setTimeout(function(){ if(s._v===w){ w.remove(); s._v=null; } },1500); },s._pv||PREVIEW_HERO); }
-      if(id){
-        var f=el('iframe'); f.title='Bande-annonce'; f.tabIndex=-1; f.setAttribute('aria-hidden','true'); f.allow='autoplay; encrypted-media';
-        f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1';
-        f.addEventListener('load',function(){ s._ft=setTimeout(shown,2500); });
-        w.appendChild(f);
-      } else {
-        var v=el('video'); v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.src=s._tr;
-        v.addEventListener('playing',function(){ if(!s._ft) s._ft=setTimeout(shown,300); },{once:true});
-        v.addEventListener('error',function(){ trailerStop(s); });
-        w.appendChild(v); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
-      }
-      s._ft=0; s._bg.appendChild(w); s._v=w;
-    },1500);
+    if(!s._tr||s._done||rkModal||!canTrailer()) return;
+    if(!s._at) s._at=Date.now();
+    trailerLoad(s); trailerTry(s);
   }
   /* fenêtre « Bande-annonce » (comme Ryūka) : la vidéo en grand, avec le son ; la vidéo de fond se met en pause pendant ce temps */
   var rkModal=false, SV0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
