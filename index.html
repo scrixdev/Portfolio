@@ -1511,7 +1511,7 @@ body{background:#08080D}
 :is(#site,body) .brush.rk-gh:is(:hover,:focus-visible){--face:#ffffff12;color:#fff}
 :is(#site,body) .brush:where(.rk-sec,.rk-gh):active{--face:var(--r-va)}
 :is(#site,body) .rk-syn{max-width:1200px;margin:18px 0 0;color:#cfcfdd;font-size:14.5px;line-height:1.6;white-space:normal;
-  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 /* fenêtre bande-annonce : même panneau que Ryūka (titre + petit ✕ dans le panneau, vidéo à coins coupés) */
 :is(#site,body) .rk-tmodal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
@@ -1548,7 +1548,11 @@ body{background:#08080D}
   :is(#site,body) .rk-lb .rk-lbp{left:calc(50% - 58px)}
   :is(#site,body) .rk-lb .rk-lbnx{right:calc(50% - 58px)}
 }
-:is(#site,body) .rk-syn.open{display:block;white-space:pre-line}
+/* ouverte : même hauteur, on fait défiler le texte dedans (fondu en bas, puis en haut dès qu'on descend) */
+:is(#site,body) .rk-syn.open{display:block;white-space:pre-line;overflow-y:auto;scrollbar-width:none;--a:0px;--z:26px;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 var(--a),#000 calc(100% - var(--z)),transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 var(--a),#000 calc(100% - var(--z)),transparent 100%)}
+:is(#site,body) .rk-syn.open::-webkit-scrollbar{display:none}
+:is(#site,body) .rk-syn.open:focus-visible{outline:1px solid #9292a580;outline-offset:6px}
 :is(#site,body) .rk-synb{margin:6px 0 0 -4px}
 :is(#site,body) .rk-synb svg{transition:transform .3s var(--r-ease)}
 :is(#site,body) .rk-synb.open svg{transform:rotate(180deg)}
@@ -3052,7 +3056,7 @@ html,body,#site{background:#08080D}
      L'image d'abord, puis fondu vers un EXTRAIT de la bande-annonce (sans le son), puis retour en fondu sur l'image :
      une bande-annonce longue ne tourne jamais en boucle. La version complète, avec le son, est dans la fenêtre « Bande-annonce ».
      Pas de vidéo de fond sur petit écran, en mode « mouvements réduits » ou « économie de données ». */
-  var IMG_MS=2000, WAIT_MS=9000, PREVIEW_HERO=15000, PREVIEW_FICHE=20000, TRAILER_MS=IMG_MS+PREVIEW_HERO+700;   // IMG_MS : image avant la vidéo ; WAIT_MS : au plus si la vidéo ne démarre pas
+  var IMG_MS=2000, WAIT_MS=10000, YT_UI=4000, PREVIEW_HERO=15000, PREVIEW_FICHE=20000, TRAILER_MS=IMG_MS+PREVIEW_HERO+700;   // IMG_MS : image avant la vidéo ; WAIT_MS : au plus si la vidéo ne démarre pas ; YT_UI : YouTube affiche ses boutons au départ, la vidéo reste cachée pendant ce temps
   function canTrailer(){ return !calm&&window.matchMedia('(min-width:700px)').matches&&!(navigator.connection&&navigator.connection.saveData); }
   function ytId(u){ var m=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(u||''); return m?m[1]:''; }
   function isVidUrl(u){ return /\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(u||'')&&!/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/^https:/i,'')); }
@@ -3071,7 +3075,7 @@ html,body,#site{background:#08080D}
   window.addEventListener('message',function(e){
     if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||typeof e.data!=='string') return;
     var f=[].filter.call(document.querySelectorAll('.rk-hvid iframe'),function(x){ return x.contentWindow===e.source; })[0]; if(!f||!f._play) return;
-    try{ var d=JSON.parse(e.data), i=d.info; if((d.event==='infoDelivery'||d.event==='initialDelivery')&&i&&i.playerState===1) f._play(); else if(d.event==='onStateChange'&&i===1) f._play(); }catch(x){}
+    try{ var d=JSON.parse(e.data), i=d.info; if((d.event==='infoDelivery'||d.event==='initialDelivery')&&i&&i.playerState===1||d.event==='onStateChange'&&i===1) f._play(); else if(f._end&&((d.event==='infoDelivery'&&i&&(i.playerState===0||(i.currentTime>0&&f._dur&&f._dur-i.currentTime<.8)))||d.event==='onStateChange'&&i===0)) f._end(); if(i&&i.duration>0) f._dur=i.duration; }catch(x){}
   });
   function ytSay(f,o){ try{ f.contentWindow.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com'); }catch(x){} }
   // charge la vidéo sans la montrer (aussi en avance, pour le jeu suivant du hero)
@@ -3081,8 +3085,9 @@ html,body,#site{background:#08080D}
     function ready(ms){ if(seen||s._v!==w) return; seen=true; s._st=setTimeout(function(){ s._ready=true; trailerTry(s); },ms); }
     if(id){
       var f=el('iframe'); f.title='Bande-annonce'; f.tabIndex=-1; f.setAttribute('aria-hidden','true'); f.allow='autoplay; encrypted-media';
-      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-      f._play=function(){ ready(500); };
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+      f._play=function(){ ready(YT_UI); };
+      f._end=function(){ if(s._v===w&&w.classList.contains('on')) trailerEnd(s); };   // vidéo plus courte que l'extrait : on s'arrête avant l'écran de fin de YouTube
       f.addEventListener('load',function(){
         var n=0; (function hi(){ if(seen||s._v!==w||n++>30) return; ytSay(f,{event:'listening',id:1,channel:'widget'}); setTimeout(hi,200); })();
       });
@@ -3103,7 +3108,11 @@ html,body,#site{background:#08080D}
     var left=IMG_MS-(Date.now()-s._at); if(left>0){ s._ft=setTimeout(function(){ trailerTry(s); },left); return; }
     w.classList.add('on'); if(s._shown) s._shown();
     // fin de l'extrait : fondu de retour vers l'image, puis la vidéo est retirée
-    s._et=setTimeout(function(){ w.classList.remove('on'); s._done=true; s._rt=setTimeout(function(){ if(s._v===w){ w.remove(); s._v=null; } },1500); },s._pv||PREVIEW_HERO);
+    s._et=setTimeout(function(){ trailerEnd(s); },s._pv||PREVIEW_HERO);
+  }
+  function trailerEnd(s){
+    var w=s._v; if(!w||s._done) return; clearTimeout(s._et); w.classList.remove('on'); s._done=true;
+    s._rt=setTimeout(function(){ if(s._v===w){ w.remove(); s._v=null; } },1500); if(s._ended) s._ended();
   }
   function trailerStart(s){
     if(!s._tr||s._done||rkModal||!canTrailer()) return;
@@ -3406,7 +3415,13 @@ html,body,#site{background:#08080D}
     if(desc){
       syn=el('p','rk-syn',desc); hd.appendChild(syn);
       synb=el('button','brush rk-gh rk-sm rk-synb'); synb.type='button'; synb.innerHTML=IC_DOWN; var sl=el('span',null,'Lire la suite'); synb.appendChild(sl); hd.appendChild(synb);
-      synb.addEventListener('click',function(){ var o=syn.classList.toggle('open'); synb.classList.toggle('open',o); sl.textContent=o?'Réduire':'Lire la suite'; });
+      var edge=function(){ syn.style.setProperty('--a',syn.scrollTop>2?'26px':'0px'); syn.style.setProperty('--z',syn.scrollTop+syn.clientHeight<syn.scrollHeight-2?'26px':'0px'); };
+      syn.addEventListener('scroll',edge,{passive:true});
+      synb.addEventListener('click',function(){
+        var o=!syn.classList.contains('open'), h=syn.getBoundingClientRect().height;
+        syn.scrollTop=0; syn.style.height=o?h+'px':''; syn.classList.toggle('open',o); synb.classList.toggle('open',o); sl.textContent=o?'Réduire':'Lire la suite';
+        synb.setAttribute('aria-expanded',o); if(o){ syn.tabIndex=0; edge(); } else syn.removeAttribute('tabindex');
+      });
     }
     head.appendChild(hd); h0.appendChild(head); F.appendChild(h0);
 
@@ -3454,7 +3469,10 @@ html,body,#site{background:#08080D}
         fichIO.observe(bn);
       } else trailerStart(bn);
     }
-    if(syn&&synb&&syn.scrollHeight<=syn.clientHeight+2) synb.hidden=true;
+    if(syn&&synb){
+      var fit=function(){ if(!syn.classList.contains('open')) synb.hidden=syn.scrollHeight<=syn.clientHeight+2; };
+      fit(); if('ResizeObserver' in window) new ResizeObserver(fit).observe(syn);
+    }
   }
   if(gd){ var ft=0; new MutationObserver(function(){ clearTimeout(ft); ft=setTimeout(fiche,20); }).observe(gd,{childList:true}); fiche(); }
 
