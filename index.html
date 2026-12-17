@@ -2544,6 +2544,12 @@ html,body,#site{background:#08080D}
 #site:not(.show) :is(.rk-slide.on,.gs-ohero) *{animation-play-state:paused!important}
 #site:not(.show) .gs-split .gs-w{opacity:0!important;transform:translateY(.32em)!important}
 #site:not(.show) .gs-split .gs-stk{opacity:0!important;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(102deg) scale(.6)!important}
+
+/* le titre reste caché tant qu'il n'est pas découpé en mots : sinon on le voit entier une fraction de seconde avant l'animation */
+#site :is(.sec-title,.gs-ohero .gs-ot):not(.gs-split){opacity:0}
+
+/* étiquettes : texte en majuscules bien centré en hauteur (1 px de plus en haut qu'en bas, comme l'étiquette blanche) */
+:is(#site,body) :is(.rk-tag.rk-tag,.tag.tag){padding-top:6px;padding-bottom:5px}
 </style>
 </head>
 <body>
