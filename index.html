@@ -3106,7 +3106,7 @@ html,body,#site{background:#08080D}
     var tm=setTimeout(fb,6000);
     fetch(WORKER_URL+'/data').then(function(r){ return r.json(); }).then(function(d){
       clearTimeout(tm); if(!d||!Array.isArray(d.games)||!d.games.length) return fb();
-      got=true; keepStats(d.games); apply(d); ld.data=Date.now();
+      got=true; keepStats(d.games); if(window.gsDescTr) gsDescTr(d.games); apply(d); ld.data=Date.now();
     }).catch(function(){ clearTimeout(tm); fb(); });
   })();
 })();
@@ -3816,9 +3816,21 @@ html,body,#site{background:#08080D}
     [/^Voir tous les résultats pour « ([\s\S]*) »$/,function(m,q){ return 'See all results for “'+q+'”'; }],
     [/^Aucun jeu ne correspond à « ([\s\S]*) »$/,function(m,q){ return 'No game matches “'+q+'”'; }],
     [/^Résultats pour « ([\s\S]*) » · (\d+) jeux?$/,function(m,q,n){ return 'Results for “'+q+'” · '+n+' game'+(n==='1'?'':'s'); }],
-    [/^Agrandir : ([\s\S]*)$/,function(m,a){ return 'Enlarge: '+(a==='miniature'?'thumbnail':a); }],
+    [/^Capture (\d+) de ([\s\S]+)$/,function(m,n,g){ return 'Screenshot '+n+' of '+g; }],
+    [/^Agrandir : ([\s\S]*)$/,function(m,a){ var t=a==='miniature'?'thumbnail':tr(a); return 'Enlarge: '+(t!==undefined?t:a); }],
     [/^Bande-annonce de ([\s\S]*)$/,function(m,a){ return 'Trailer for '+a; }]
   ];
+  window.gsDescTr=function(games){ var o=(function(games){ // descriptions des jeux traduites par le worker (description_en) : texte entier, paragraphes et lignes
+    var o={}, sp=/\n{2,}|\r\n\r\n/;
+    (games||[]).forEach(function(g){
+      // description anglaise traduite en français par le worker (description_fr) : on l'affiche en français, l'original sert pour l'anglais
+      if(g&&typeof g.description_fr==='string'&&g.description_fr.trim()&&!g.description_en){ g.description_en=g.description; g.description=g.description_fr; }
+      var fr=String(g&&g.description||'').trim(), en=String(g&&g.description_en||'').trim(); if(!fr||!en) return;
+      o[fr]=en;
+      [[fr.split(sp),en.split(sp)],[fr.split(/\r?\n/),en.split(/\r?\n/)]].forEach(function(p){ if(p[0].length===p[1].length) p[0].forEach(function(x,i){ x=x.trim(); if(x&&p[1][i].trim()) o[x]=p[1][i].trim(); }); });
+    });
+    return o;
+  })(games),x; for(x in o) MD[x]=o[x]; if(isEn()) all(); };
   var ROOTS='body';
   var ATTR=['placeholder','aria-label','alt','title'];
   var isEn=function(){ return String(document.documentElement.lang||'').slice(0,2)==='en'; };
