@@ -2550,6 +2550,13 @@ html,body,#site{background:#08080D}
 
 /* étiquettes : texte en majuscules bien centré en hauteur (1 px de plus en haut qu'en bas, comme l'étiquette blanche) */
 :is(#site,body) :is(.rk-tag.rk-tag,.tag.tag){padding-top:6px;padding-bottom:5px}
+
+/* bas des cartes à image : le bord adouci laisse ressortir l'image claire sous le dégradé noir (fine ligne en bas et sur le coin coupé).
+   Une bande de la couleur du fond, 1 px à l'extérieur et 1 px à l'intérieur du bord, la recouvre ; elle s'efface vers le haut où l'image est visible. */
+:is(#site,body) .card .media::before{content:"";position:absolute;inset:-1px;z-index:5;pointer-events:none;
+  background:linear-gradient(0deg,#08080D 0,#08080D 38%,transparent 52%);
+  clip-path:polygon(evenodd,calc(var(--cut) + .59px) 0,100% 0,100% calc(100% - var(--cut) - .59px),calc(100% - var(--cut) - .59px) 100%,0 100%,0 calc(var(--cut) + .59px),calc(var(--cut) + .59px) 0,
+    calc(var(--cut) + 1.41px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) calc(100% - var(--cut) - 1.41px),calc(100% - var(--cut) - 1.41px) calc(100% - 2px),2px calc(100% - 2px),2px calc(var(--cut) + 1.41px),calc(var(--cut) + 1.41px) 2px)}
 </style>
 </head>
 <body>
